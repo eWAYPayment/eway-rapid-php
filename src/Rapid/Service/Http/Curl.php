@@ -67,7 +67,9 @@ class Curl
      */
     public function close()
     {
-        curl_close($this->handler);
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($this->handler);
+        }
     }
 
     /**
